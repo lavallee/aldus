@@ -162,6 +162,7 @@ class Float:
     full: float = 0  # depth when it fills a page, if it can
     tail: bool = False  # the sources, last of all
     slot: str | None = None  # the one place it may stand
+    here: bool = False  # it has to be on the page that has its place in the text
 
     def depth(self, outer):
         return getattr(self.unit, "outer", self.unit.h) if outer else self.unit.h
@@ -305,8 +306,10 @@ def stream(text, section):
                 u = f.unit(text)
                 full = f.full["h"] if f.full else 0
                 side = f.form == "leaf" or f.small()
-                slot = ALONE if book.data["documents"][key].get("alone") else None
-                out.floats.append(Float(u, len(out.text), key, outer=side, full=full, slot=slot))
+                given = book.data["documents"][key]
+                slot, here = ALONE if given.get("alone") else None, given["here"]
+                f = Float(u, len(out.text), key, outer=side, full=full, slot=slot, here=here)
+                out.floats.append(f)
             else:
                 if b.kind == "map":
                     u = chart(text, b.value)
@@ -376,6 +379,7 @@ AFTER = 400  # a page of pictures after the text of a chapter has run out
 AMID = 110  # the same between two pages of text
 SHEET = 300  # every page
 LONE = 600
+STRAYED = 5000  # a record that has to be on this page and is not
 WASTE = 900  # open space in a column of running text
 STUB = 3.0  # each line a column falls short of nine
 SLACK = 24  # a gap above a picture that the eye still takes for even spacing
@@ -656,7 +660,8 @@ class Maker:
             late = sum(1 for f in self.F[c:] if f.at < a - 95)
             for cost, b, d, plan in self.options(a, c, odd, first):
                 rest = best(b, d, not odd, False)[0]
-                total = SHEET + 40 * late + cost + rest
+                strayed = sum(1 for f in self.F[d:] if f.here and f.at < b)
+                total = SHEET + 40 * late + STRAYED * strayed + cost + rest
                 if total < found[0]:
                     found = (total, (b, d, plan))
             return found
@@ -956,7 +961,7 @@ def outline(s, odd):
         tuple((round(u.h, 3), u.gap, u.cut) for u in s.text),
         tuple(
             (
-                *(f.at, f.solo, f.outer, round(f.full, 3), f.unit.wide, f.tail, f.slot),
+                *(f.at, f.solo, f.outer, round(f.full, 3), f.unit.wide, f.tail, f.slot, f.here),
                 *(round(f.depth(False), 3), round(f.depth(True), 3)),
             )
             for f in s.floats
@@ -978,8 +983,8 @@ def solve(shape, folder):
         blank = Stream(SimpleNamespace(h=head))
         blank.text = [SimpleNamespace(h=h, gap=gap, cut=cut) for h, gap, cut in rows]
         blank.floats = [
-            Float(SimpleNamespace(h=h, outer=o, wide=wide), at, "", solo, side, full, tail, slot)
-            for at, solo, side, full, wide, tail, slot, h, o in floats
+            Float(SimpleNamespace(h=h, outer=o, wide=wide), at, "", solo, side, full, tail, slot, here)
+            for at, solo, side, full, wide, tail, slot, here, h, o in floats
         ]
         blank.notes = [Note(at, "", None, [], "", h) for at, h in notes]
         limit = sys.getrecursionlimit()

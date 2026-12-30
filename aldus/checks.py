@@ -26,7 +26,7 @@ from .flow import SIZE
 from .galley import RISE, SMALL
 from .legible import HAND, PRINT
 from .margins import number
-from .mono import press_ink
+from .mono import drawings, press_ink
 from .sheet import END, INSIDE, OUTSIDE, PAPER, TOP, W, offset
 
 COLOR = (1,)  # the title page. Everything after it prints in black
@@ -72,7 +72,8 @@ def structure(pdf, pages):
 
 def neutral(stream, n):
     colored = any(str(op) in PAINT for _, op in pikepdf.parse_content_stream(stream))
-    require(not colored and "/Group" not in stream, f"Color on page {n}")
+    group = stream.get("/Group", {}).get("/CS", "/DeviceGray")
+    require(not colored and group == "/DeviceGray", f"Color on page {n}")
 
 
 def geometry(p, n, empty):
@@ -292,7 +293,8 @@ def scans(book, file, report):
                 if name.startswith("/Locator"):
                     key = maps[n][int(name[len("/Locator") :] or 1) - 1][1]
                     require(obj.read_bytes() == plates[key], f"The map {key} changed on page {n}")
-                    neutral(obj, n)
+                    for drawing in drawings(obj):
+                        neutral(drawing, n)
                     drawn.append(key)
                     continue
                 space = "/DeviceRGB" if n in COLOR else "/DeviceGray"

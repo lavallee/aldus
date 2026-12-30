@@ -1,0 +1,7 @@
+# The commands that `aldus read`, `aldus draft` and `aldus plan --propose` may run. Each takes a
+# prompt on standard input and prints an answer. They send your chapter and its sources to
+# whatever service they use.
+writer: claude -p
+readers:
+  claude: claude -p
+  codex: codex exec --sandbox read-only --skip-git-repo-check -

@@ -39,6 +39,30 @@ def press_ink(stream):
     return pikepdf.unparse_content_stream(ops)
 
 
+def drawings(form):
+    """The drawing and every drawing and mask inside it, each once."""
+    seen, waiting = {}, [form]
+    while waiting:
+        x = waiting.pop()
+        if x.objgen in seen or x.get("/Subtype") != "/Form":
+            continue
+        seen[x.objgen] = x
+        held = x.get("/Resources", {})
+        waiting += held.get("/XObject", {}).values()
+        masks = [s.get("/SMask") for s in held.get("/ExtGState", {}).values()]
+        waiting += [m.G for m in masks if isinstance(m, pikepdf.Dictionary)]
+    return list(seen.values())
+
+
+def press_form(form):
+    for x in drawings(form):
+        x.write(press_ink(x))
+        # Even gray ink in a transparency group can reach the color plates, unless the group is gray.
+        if "/Group" in x:
+            x.Group = pikepdf.Dictionary(x.Group)
+            x.Group.CS = pikepdf.Name.DeviceGray
+
+
 class MonoSheet(Sheet):
     def colour(self, c):
         self.canvas.setFillGray(TONES.get(c, tone(HexColor(c).rgb())))
@@ -119,10 +143,10 @@ def finish(work, dest, overlays, maps, levels, color=()):
             with pikepdf.open(maps[key]["file"]) as plate:
                 name = place_map(doc.pages[n - 1], plate.pages[0], box)
             form = doc.pages[n - 1].Resources.XObject[name]
-            form.write(press_ink(form))
-            # Even a gray transparency group can put color on a press plate.
-            if "/Group" in form:
-                del form["/Group"]
+            press_form(form)
+            doc.pages[n - 1].obj.Group = pikepdf.Dictionary(
+                Type=pikepdf.Name.Group, S=pikepdf.Name.Transparency, CS=pikepdf.Name.DeviceGray
+            )
         for n, p in enumerate(doc.pages, 1):
             if n not in color:
                 p.Contents = doc.make_stream(press_ink(p))

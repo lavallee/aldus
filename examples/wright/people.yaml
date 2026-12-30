@@ -2,8 +2,8 @@
 # ancestor: true prints the name in bold, as someone in the line of descent.
 orville:
   name: Orville Wright
-  facts: ["b. 1871, Dayton", "d. 1948"]
   detail: 1871–1948
+  facts: ["b. 1871, Dayton", "d. 1948"]
   parents: [milton, susan]
 wilbur:
   name: Wilbur Wright
@@ -11,7 +11,7 @@ wilbur:
   parents: [milton, susan]
 katharine:
   name: Katharine Wright
-  detail: 1874–1929
+  detail: born 1874
   parents: [milton, susan]
 reuchlin:
   name: Reuchlin Wright
@@ -24,18 +24,21 @@ lorin:
 milton:
   name: Milton Wright
   ancestor: true
-  facts: ["b. 1828, Rush County, Indiana", "d. 1917, Dayton"]
   detail: 1828–1917
+  facts: ["b. 1828, Rush County, Indiana", "d. 1917, Dayton"]
 susan:
   name: Susan Catherine Koerner
   ancestor: true
-  facts: ["d. 1889, Dayton"]
   detail: died 1889
+  facts: ["d. 1889, Dayton"]
   parents: [koerner, null]
 koerner:
   name: John G. Koerner
   ancestor: true
+  detail: wagon and carriage maker
   facts: [wagon and carriage maker]
-chanute: {name: Octave Chanute, detail: civil engineer}
-daniels: {name: John T. Daniels, detail: of the life-saving station}
+carrie: {name: Carrie Kayler, detail: who kept house for the Wrights}
 dosher: {name: Joseph J. Dosher, detail: of the Weather Bureau}
+daniels: {name: John T. Daniels, detail: of the lifesaving station}
+moore: {name: Johnny Moore, detail: of Nags Head}
+lilienthal: {name: Otto Lilienthal, detail: died 1896}

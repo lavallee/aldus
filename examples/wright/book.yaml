@@ -1,5 +1,5 @@
 title: Seven Hawthorn Street
-subtitle: The Wrights of Dayton, a short example
+subtitle: The Wrights of Dayton at home
 author: The Aldus project
 subject: An example book for Aldus
 
@@ -10,11 +10,7 @@ cover:
 # The first section stands before chapter 1 and is numbered in roman.
 front: 1
 
-parts:
-  - {title: The household, years: 1828–1889, chapters: [1, 1]}
-  - {title: The machine, years: 1889–1906, chapters: [2, 3]}
-
 trees:
   - root: orville
     title: The parents of Orville Wright
-    note: As far as the NASA chronology names them.
+    note: From the NASA chronology.

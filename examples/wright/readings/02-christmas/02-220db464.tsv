@@ -1,0 +1,3 @@
+id	paragraph	readers	kinds	quote	fault	fix	decision	reason
+1	15	codex	a word that now points at the wrong thing	The diary he kept that day says the left.	“That day” points back to 1913, although the diary records the flight in 1903.	The diary he kept on the day of the flights	take	“On the day.”
+2	21	claude	something now said twice	Four flights were over by noon.	Paragraph 14 now says the brothers took turns until noon and describes the fourth flight, so this opening tells the reader the same thing again as if it were new.	Delete the sentence and open the paragraph with “The last landing had broken the front rudder”; the count and the noon finish remain in paragraphs 14 and 16.	take	The first sentence goes. The table gives the count.

@@ -1,0 +1,40 @@
+# The plan for 01-bat.md, written before the chapter.
+
+reader: >-
+  A relative who knows that the Wright brothers were first to fly and nothing about their family.
+
+point: >-
+  A toy their father brought home gave two boys their first idea of flight, and twenty-five years
+  later they left their father’s house with a machine that had an engine.
+
+words: 600
+
+steps:
+  - {learns: "The toy flew, so the boys tried to build bigger ones, and those would not.", from: [aeroplane-1908]}
+  - {learns: "The Bishop’s work kept the family moving, so the house in Dayton was theirs for years before they could stay in it.", from: [chronology]}
+  - {learns: "A death in the news set the brothers reading about flight, and a kite showed them how to steer.", from: [chronology]}
+  - {learns: "They needed wind and open ground, so they went to Kitty Hawk.", from: [chronology]}
+
+promises:
+  - {says: waiting to see what it was, keeps: made of cork}
+
+turns:
+  - {event: "She died on July 4, 1889", cost: They stayed on in the house}
+
+people:
+  milton: a bishop of the United Brethren Church
+  wilbur: was eleven
+  orville: was seven
+  susan: He had married
+  koerner: Her father
+  reuchlin: first sons
+  lorin: first sons
+  katharine: the youngest child
+  lilienthal: a German engineer
+  dosher: who ran the station
+
+caution: ""
+
+leave_out:
+  - printing
+  - Dunbar

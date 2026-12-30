@@ -1,13 +1,13 @@
 flights:
-  title: Four flights in one morning
+  title: Thursday, December 17
   columns:
-    - {title: Time, share: 3}
+    - {title: Time, share: 2.4}
     - {title: Pilot, share: 3}
-    - {title: Seconds, share: 2.4, align: right}
-    - {title: Feet, share: 2.4, align: right}
+    - {title: Seconds, share: 2.6, align: right}
+    - {title: Feet, share: 2.6, align: right}
   rows:
-    - ["10:35", "[[orville|Orville]]", 12, 120]
-    - ["11:00", "[[wilbur|Wilbur]]", about 12, about 175]
+    - ["10:35", "[[orville|Orville]]", about 12, 120]
+    - ["11:20", "[[wilbur|Wilbur]]", about 12, about 175]
     - ["11:40", "[[orville|Orville]]", 15, over 200]
     - ["12:00", "[[wilbur|Wilbur]]", 59, 852]
-  caption: From the NASA chronology.
+  caption: The times are from [[orville|Orville]]’s diary. The NASA chronology has the second flight at 11:00.

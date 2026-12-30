@@ -1,0 +1,46 @@
+# The plan for 02-christmas.md, written before the chapter.
+
+reader: >-
+  A relative who knows that the Wright brothers flew at Kitty Hawk and little else. They have read
+  the first chapter, about the family and the toy, but may open the book here.
+
+point: >-
+  The first news of the first airplane flights was a telegram from two sons to their father, telling
+  him that it had worked and that they would be home for Christmas.
+
+words: 1000
+
+steps:
+  - {learns: "A telegram reached the house at 5:30, so the family there were among the first to know.", from: [telegram, bishop-diary]}
+  - {learns: "A broken shaft had brought Orville home two weeks before, so they knew how the fall had gone.", from: [chronology, first-flight-1913]}
+  - {learns: "It was cold and blowing hard, and the brothers flew because they had waited long enough.", from: [first-flight-1913, diary]}
+  - {learns: "Four flights ended with the machine wrecked, so the news was all there was to bring home.", from: [diary, first-flight-1913]}
+  - {learns: "The Bishop told the press, as he was asked, and two of the papers printed nothing.", from: [telegram, bishop-diary, chronology]}
+  - {learns: "They were home two days before Christmas, and the machine went into a shed.", from: [chronology]}
+
+promises:
+  - {says: his two youngest sons, keeps: arrived in Dayton on the 23rd}
+
+turns:
+  - {event: "The last landing had broken the front rudder", cost: "There would be no more flying that year"}
+
+people:
+  milton: a bishop of the United Brethren Church
+  orville: his two youngest sons
+  wilbur: his two youngest sons
+  katharine: his daughter
+  carrie: kept house for them
+  daniels: one of the lifesaving crew
+  dosher: of the Weather Bureau
+  moore: a boy from Nags Head
+
+explain:
+  lifesaving station: crews along that coast to rescue people from wrecks
+
+caution: >-
+  Orville told the third flight two ways. The diary, closest to the day, has the gust from the left.
+
+leave_out:
+  - tire cement
+  - Chanute
+  - meters per second

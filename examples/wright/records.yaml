@@ -1,76 +1,106 @@
 # Boxes are [left, top, width, height] in pixels, measured on the scan as it is read.
+bat:
+  file: scans/mechanical-bat.jpg
+  title: A “mechanical bat”
+  credit: Design and Work, London, February 10, 1877, through Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:Design_and_Work._Vol._2,_no._10._10_February_1877_-_Toy_Flying_Machine.jpg
+  crop: [129, 716, 362, 778]
+  width: 128
+  caption: A London magazine described a French toy like theirs the year before. One wing is left out of the picture. The twisted rubber band turned the propeller at the bottom, which had feathers for blades.
+
 household:
   file: scans/chronology-1867.jpg
-  title: The household in the NASA chronology
+  title: The household
   credit: Arthur G. Renstrom, Wilbur & Orville Wright, A Chronology, NASA SP-2003-4532, page 1
   url: https://commons.wikimedia.org/wiki/File:Wilbur_and_Orville_Wright-_A_Chronology_Commemorating..._-_NASA_Monographs_in_Aerospace_History,_No._32_(2003).pdf
   passages:
     - box: [146, 526, 1106, 366]
-      title: The children
-      caption: The entry for [[wilbur|Wilbur]]’s birth names his parents, his two older brothers, his sister and the twins who died in infancy.
-    - box: [146, 1254, 1106, 212]
-      title: The marriage
-      caption: The same page gives the date of the marriage and the trade of [[koerner|John G. Koerner]].
+      caption: The family, as a chronology of the brothers’ lives sets it out. NASA published this edition.
 
 telegram:
   file: scans/telegram.jpg
-  title: The telegram of December 17, 1903
+  title: The telegram
   credit: Library of Congress, through Wikimedia Commons
   url: https://commons.wikimedia.org/wiki/File:Telegram_from_Orville_Wright_in_Kitty_Hawk,_North_Carolina,_to_His_Father_Announcing_Four_Successful_Flights,_1903_December_17.png
   width: page
-  caption: The telegram as Western Union delivered it to [[milton|Bishop Wright]]. The operators spelled the sender’s name “Orevelle.”
+  caption: Western Union delivered it to [[milton|Bishop Wright]] on December 17, 1903. The time at the end is 5:25 in the afternoon.
   script: |
     Success four flights thursday morning all against twenty one mile
     wind started from Level with engine power alone average speed
     through air thirty one miles longest 57 seconds inform Press
     home Christmas.   Orevelle Wright
 
-flights:
-  file: scans/chronology-1903.jpg
-  title: The four flights
-  credit: Arthur G. Renstrom, Wilbur & Orville Wright, A Chronology, NASA SP-2003-4532, page 7
-  url: https://commons.wikimedia.org/wiki/File:Wilbur_and_Orville_Wright-_A_Chronology_Commemorating..._-_NASA_Monographs_in_Aerospace_History,_No._32_(2003).pdf
-  passages:
-    - box: [146, 1214, 1106, 630]
-      caption: The chronology gives the time and distance of each flight.
+milton:
+  file: scans/milton.jpg
+  title: Bishop Milton Wright
+  credit: Library of Congress, through Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:Milton_Wright_cph.3b12996.jpg
+  crop: [150, 120, 860, 1080]
+  width: 148
+  caption: "[[milton|The Bishop]] in 1910, when he was past eighty."
 
-photograph:
+katharine:
+  file: scans/katharine.jpg
+  title: Katharine Wright
+  credit: Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:Katharine_Wright.jpg
+  width: 148
+  caption: "[[katharine|Katharine]] in 1898, the year she graduated from Oberlin College."
+
+first:
   file: scans/first-flight.jpg
-  title: The first flight
+  title: The first flight, 10:35
   credit: Library of Congress, through Wikimedia Commons
   url: https://commons.wikimedia.org/wiki/File:First_flight2.jpg
-  caption: "[[orville|Orville]] is at the controls and [[wilbur|Wilbur]] stands at the right. [[daniels|John T. Daniels]] took the picture with Orville’s camera."
+  caption: "[[orville|Orville]] is on the lower wing. [[wilbur|Wilbur]] has just let go of the machine."
 
-drawing:
-  file: scans/patent-drawing.jpg
-  title: The first sheet of the patent
-  credit: United States Patent 821,393, through Wikimedia Commons
-  url: https://commons.wikimedia.org/wiki/File:Wright-Patent-US-821393.pdf
+third:
+  file: scans/third-flight.jpg
+  title: The third flight, 11:40
+  credit: Library of Congress, through Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:1903_Wright_Flyer_third_flight_17_December_1903.jpg
+  caption: "[[wilbur|Wilbur]] took this picture of the day’s third flight, which was [[orville|Orville]]’s second. “Will took a picture of my third flight just before the gust struck the machine,” the diary says."
+
+diary:
+  file: scans/diary.jpg
+  title: Orville’s diary
+  credit: Library of Congress, through Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:Wright_diary.jpg
   hand: true
+  crop: [225, 150, 895, 1125]
   passages:
-    - box: [1330, 2700, 600, 340]
-      title: The inventors
-      caption: The names of both brothers stand above the signature of their attorney.
-      line: 62
+    - box: [692, 226, 400, 300]
+      title: The gust
+      caption: The third flight.
+      line: 33
       script: |
-        Orville Wright
-        Wilbur Wright
-        By H. A. Toulmin
-    - box: [330, 2712, 570, 245]
-      title: The witnesses
-      caption: Two people witnessed the drawing.
-      line: 110
-      form:
-        heads: [Place, Name]
-        rows:
-          - [First, William F. Bauer]
-          - [Second, Irvine Miller]
+        I made the third trial.
+        When out about the same
+        distance as Will’s, I
+        met with a strong gust
+        from the left which raised
+        the left wing and sidled
+        the machine off to the
+        right in a lively man-
+        ner. I immediately turned
+    - box: [676, 950, 410, 290]
+      title: Noon
+      caption: The last flight of the day.
+      line: 33
+      script: |
+        At just 12 o’clock Will
+        started on the fourth
+        and last trip. The machine
+        started off with its ups
+        and downs as it had
+        before, but by the time
+        he had gone three or
+        four hundred feet he
+        had it under much
 
-claims:
-  file: scans/patent-claims.jpg
-  title: The end of the claims
-  credit: National Archives, 2524937, page 11, through Wikimedia Commons
-  url: https://commons.wikimedia.org/wiki/File:821393_-_Flying_Machine_-_Wright_Brothers_-_NARA_-_2524937_(page_11).jpg
-  passages:
-    - box: [1262, 2345, 830, 215]
-      caption: The printed claims close with both names and those of two witnesses.
+tacoma:
+  file: scans/tacoma-times.jpg
+  title: The news in Tacoma
+  credit: The Tacoma Times, December 26, 1903, page 3, through Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:Early_media_coverage_of_the_Wright_Brothers.jpg
+  caption: A paper in Washington State ran the story nine days after the flights. [[orville|Orville]] is on the left.

@@ -367,10 +367,12 @@ class Book(Reading):
         elif op == "@break":
             add(Block("turn", None))
         elif op == "@record":
-            require(rest not in self.docs, f"The record {rest} is already in the book")
-            self.data["documents"][rest] = self.record(rest)
-            self.docs[rest] = 0
-            add(Block("plate", rest))
+            key, here = values[0], values[1:] == ["here"]
+            require(here or len(values) == 1, "Write @record key, or @record key | here")
+            require(key not in self.docs, f"The record {key} is already in the book")
+            self.data["documents"][key] = self.record(key) | {"here": here}
+            self.docs[key] = 0
+            add(Block("plate", key))
         elif op in ("@map", "@table"):
             held = self.used[op[1:] + "s"]
             require(rest in self.data[op[1:] + "s"], f"No {op[1:]} called {rest}")

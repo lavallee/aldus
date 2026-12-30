@@ -1,12 +1,12 @@
 # Aldus
 
-Aldus sets a researched family history as a printed book. You give it a folder with your text, your scans and a list of people. It gives you a PDF for the printer, a smaller PDF for the screen and an EPUB.
+Aldus helps you write a researched family history and sets it as a printed book. You give it a folder with your text, your scans and a list of people. It gives you a PDF for the printer, a smaller PDF for the screen and an EPUB.
 
 It is made for books in which the records matter as much as the story. A census line or a signature is cut from its scan, printed large enough to read, placed near the sentence it supports and set beside a typed transcription.
 
-![Two pages with a telegram, patent signatures and their transcriptions](docs/records.png)
+![The page with the telegram, and the page with the diary and its transcriptions](docs/records.png)
 
-![The second and third chapters of the example](docs/chapter.png)
+![Two facing pages of the second chapter](docs/chapter.png)
 
 These pages are from [`examples/wright`](examples/wright), a short book about the Wright family made from public-domain records.
 
@@ -30,6 +30,24 @@ aldus share my-book    # a smaller PDF for the screen
 aldus ebook my-book    # an EPUB
 ```
 
+## Write a chapter
+
+The words are the hard part, so Aldus has steps for those as well. `aldus guide` explains them.
+
+```sh
+aldus plan my-book 02-mill        # say who it is for and what it should leave them with
+aldus review my-book              # check the chapters against your sources and plans
+aldus read my-book 02-mill        # have a model read it as someone new to the story
+```
+
+- **The plan** settles one point before you write, with the promises the opening makes and what each turning point cost.
+- **The review** runs on your computer and needs no model. It stops at a quotation that is in none of your sources, a promise the chapter doesn't keep, or a person who arrives without an introduction.
+- **The reading** goes to a program you name, such as Claude Code, Codex or a model on your own computer. It is given the chapter a stretch at a time and never what comes later, so it gets lost where a newcomer would. It is asked what a sentence says that your sources don't. You answer each finding with *take* or *leave* and a reason.
+
+A model can also propose a plan or a draft. Neither replaces anything you have written, and nothing scores your work.
+
+Claude wrote the example this way, and answered the findings itself. You can follow its second chapter from the [sources](examples/wright/sources) through the [plan](examples/wright/plans/02-christmas.yaml) and the [readers’ findings](examples/wright/readings/02-christmas) to the [finished text](examples/wright/chapters/02-christmas.md).
+
 ## What it does
 
 - **Reads the scans.** It measures the distance between lines of writing in each passage, prints the passage large enough to read, straightens it if the page was crooked and trims it between lines. It evens out stains and shadows in a copy. Your files are never changed.
@@ -48,6 +66,10 @@ my-book/
   records.yaml     the scans and the passages to show
   tables.yaml      optional
   maps.yaml        optional
+  writing.yaml     optional: the commands that may read or draft a chapter
+  sources/         optional: the exact words of your sources
+  plans/           optional: what each chapter is for
+  readings/        what the readers found, and what you decided
   chapters/        one Markdown file for each chapter, in the order of their names
   scans/
 ```
@@ -75,7 +97,7 @@ The first line has the title, and may add a subtitle and years. Leave an empty l
 | `[[id\|Name]]` | A person from `people.yaml`, linked to the index |
 | `*words*` | Italic |
 | `## Heading` | A heading |
-| `@record key` | A record from `records.yaml` |
+| `@record key` | A record from `records.yaml`. Aldus finds it a place on this page or the next. `@record key \| here` keeps it to this page |
 | `@map key`, `@table key` | A map or a table |
 | `@note words \| text \| link` | A numbered note at the end of those words |
 | `@aside words \| text \| link` | A short explanation beside the line with those words |
