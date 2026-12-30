@@ -1,0 +1,16 @@
+title: The Hales of Low Farm
+subtitle: A family history
+author: Your name
+
+# With no picture, the title page is set in type alone. To add one:
+# cover:
+#   picture: scans/view.jpg
+
+# How many chapter files stand before chapter 1. They are numbered in roman.
+front: 1
+
+parts:
+  - {title: The farm, years: 1801–1862, chapters: [1, 1]}
+
+trees:
+  - {root: ruth, title: The family of Ruth Hale}

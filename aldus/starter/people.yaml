@@ -1,0 +1,24 @@
+# Everyone the book names. The key is what you write in the text: [[ruth|Ruth Hale]].
+# parents is [father, mother]. Write null for one who is unknown.
+# ancestor: true prints the name in bold.
+ruth:
+  name: Ruth Hale
+  detail: 1832–1901
+  facts: [b. 1832, d. 1901]
+  ancestor: true
+  parents: [amos, lydia]
+amos:
+  name: Amos Hale
+  detail: 1801–1862
+  facts: [b. 1801, d. 1862]
+  ancestor: true
+lydia:
+  name: Lydia Marsh
+  detail: born about 1805
+  facts: [b. about 1805]
+  ancestor: true
+  parents: [john, null]
+  probable: true
+john:
+  name: John Marsh
+  ancestor: true

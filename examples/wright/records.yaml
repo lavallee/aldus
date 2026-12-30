@@ -1,0 +1,76 @@
+# Boxes are [left, top, width, height] in pixels, measured on the scan as it is read.
+household:
+  file: scans/chronology-1867.jpg
+  title: The household in the NASA chronology
+  credit: Arthur G. Renstrom, Wilbur & Orville Wright, A Chronology, NASA SP-2003-4532, page 1
+  url: https://commons.wikimedia.org/wiki/File:Wilbur_and_Orville_Wright-_A_Chronology_Commemorating..._-_NASA_Monographs_in_Aerospace_History,_No._32_(2003).pdf
+  passages:
+    - box: [146, 526, 1106, 366]
+      title: The children
+      caption: The entry for [[wilbur|Wilbur]]’s birth names his parents, his two older brothers, his sister and the twins who died in infancy.
+    - box: [146, 1254, 1106, 212]
+      title: The marriage
+      caption: The same page gives the date of the marriage and the trade of [[koerner|John G. Koerner]].
+
+telegram:
+  file: scans/telegram.jpg
+  title: The telegram of December 17, 1903
+  credit: Library of Congress, through Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:Telegram_from_Orville_Wright_in_Kitty_Hawk,_North_Carolina,_to_His_Father_Announcing_Four_Successful_Flights,_1903_December_17.png
+  width: page
+  caption: The telegram as Western Union delivered it to [[milton|Bishop Wright]]. The operators spelled the sender’s name “Orevelle.”
+  script: |
+    Success four flights thursday morning all against twenty one mile
+    wind started from Level with engine power alone average speed
+    through air thirty one miles longest 57 seconds inform Press
+    home Christmas.   Orevelle Wright
+
+flights:
+  file: scans/chronology-1903.jpg
+  title: The four flights
+  credit: Arthur G. Renstrom, Wilbur & Orville Wright, A Chronology, NASA SP-2003-4532, page 7
+  url: https://commons.wikimedia.org/wiki/File:Wilbur_and_Orville_Wright-_A_Chronology_Commemorating..._-_NASA_Monographs_in_Aerospace_History,_No._32_(2003).pdf
+  passages:
+    - box: [146, 1214, 1106, 630]
+      caption: The chronology gives the time and distance of each flight.
+
+photograph:
+  file: scans/first-flight.jpg
+  title: The first flight
+  credit: Library of Congress, through Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:First_flight2.jpg
+  caption: "[[orville|Orville]] is at the controls and [[wilbur|Wilbur]] stands at the right. [[daniels|John T. Daniels]] took the picture with Orville’s camera."
+
+drawing:
+  file: scans/patent-drawing.jpg
+  title: The first sheet of the patent
+  credit: United States Patent 821,393, through Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:Wright-Patent-US-821393.pdf
+  hand: true
+  passages:
+    - box: [1330, 2700, 600, 340]
+      title: The inventors
+      caption: The names of both brothers stand above the signature of their attorney.
+      line: 62
+      script: |
+        Orville Wright
+        Wilbur Wright
+        By H. A. Toulmin
+    - box: [330, 2712, 570, 245]
+      title: The witnesses
+      caption: Two people witnessed the drawing.
+      line: 110
+      form:
+        heads: [Place, Name]
+        rows:
+          - [First, William F. Bauer]
+          - [Second, Irvine Miller]
+
+claims:
+  file: scans/patent-claims.jpg
+  title: The end of the claims
+  credit: National Archives, 2524937, page 11, through Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:821393_-_Flying_Machine_-_Wright_Brothers_-_NARA_-_2524937_(page_11).jpg
+  passages:
+    - box: [1262, 2345, 830, 215]
+      caption: The printed claims close with both names and those of two witnesses.

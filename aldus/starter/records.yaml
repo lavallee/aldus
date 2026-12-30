@@ -1,0 +1,15 @@
+# Put your scans in a folder named scans, then describe each one here.
+# Remove the # signs to use this example.
+#
+# marriage:
+#   file: scans/marriage-1831.jpg
+#   title: The marriage of Amos and Lydia
+#   credit: Parish register, 1831, page 14
+#   url: https://example.org/register/14
+#   hand: true                      # handwriting is shown with a view of its page
+#   passages:
+#     - box: [120, 640, 1500, 180]  # left, top, width and height in pixels
+#       caption: The entry for the marriage.
+#       script: Amos Hale and Lydia Marsh, both of this parish.
+#
+# In a chapter, "@record marriage" places it.
