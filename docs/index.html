@@ -14,10 +14,73 @@
   .adm-cmdbar { max-width: 100%; overflow: hidden; }
   .adm-cmdbar code { overflow-x: auto; min-width: 0; }
   .adm-copy-btn { flex-shrink: 0; }
-  .adm-shot { width: 100%; height: auto; border-radius: 3px; border: 1px solid var(--rule-d); background: #fff; }
-  .adm-caption { margin: 12px 0 0; font-size: 14px; color: var(--mist); max-width: 72ch; }
   .adm-codeblock { background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--code-border); border-radius: var(--radius); padding: 16px 18px; overflow-x: auto; font: 400 13.5px/1.55 var(--data); margin: 16px 0; }
   .adm-prose { max-width: 68ch; color: var(--muted); margin: 0 0 16px; }
+
+  /* Sample book spread reader */
+  .book-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .book-nav-btn {
+    background: var(--night); color: var(--white); border: 1px solid var(--rule-d);
+    border-radius: var(--radius); padding: 5px 10px; font: 500 12.5px/1.2 var(--data); cursor: pointer;
+  }
+  .book-nav-btn:hover:not(:disabled) { border-color: var(--magenta-d); color: var(--magenta-d); }
+  .book-nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .book-counter { font: 500 12.5px/1.2 var(--data); color: var(--mist); min-width: 10ch; text-align: center; }
+  .book-pdf-link { font: 500 12.5px/1.2 var(--data); color: var(--mist); text-decoration: underline; margin-left: 4px; }
+  .book-pdf-link:hover { color: var(--white); }
+
+  .book-spread {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px;
+    background: #1a2d44; border: 1px solid var(--rule-d); border-radius: 3px; overflow: hidden;
+  }
+  .book-spread.is-single {
+    grid-template-columns: minmax(0, 560px); justify-content: center; background: transparent; border: 0;
+  }
+  .book-page-btn {
+    display: block; width: 100%; padding: 0; margin: 0; border: 0; background: #fff; cursor: zoom-in;
+    position: relative;
+  }
+  .book-spread.is-single .book-page-btn { border: 1px solid var(--rule-d); border-radius: 3px; overflow: hidden; }
+  .book-page-btn img { width: 100%; height: auto; display: block; }
+  .book-page-btn:focus-visible { outline: 2px solid var(--magenta-d); outline-offset: -2px; }
+
+  .book-foot {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px;
+    flex-wrap: wrap; margin-top: 12px;
+  }
+  .adm-caption { margin: 0; font-size: 14px; color: var(--mist); max-width: 72ch; }
+  .book-hint { font: 400 12px/1.4 var(--data); color: var(--sounding); margin: 0; }
+
+  .book-strip {
+    display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; margin-top: 12px;
+    border-top: 1px solid var(--rule-d);
+  }
+  .book-thumb {
+    flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    background: transparent; border: 1px solid var(--rule-d); border-radius: 3px; padding: 4px;
+    color: var(--mist); font: 500 11px/1.2 var(--data); cursor: pointer;
+  }
+  .book-thumb:hover { border-color: var(--mist); color: var(--white); }
+  .book-thumb[aria-current="true"] { border-color: var(--magenta-d); color: var(--white); background: var(--watch); }
+  .book-thumb-pages { display: flex; gap: 1px; background: var(--rule-d); }
+  .book-thumb img { height: 52px; width: auto; display: block; background: #fff; }
+
+  /* Full-page zoom dialog */
+  dialog.book-zoom {
+    max-width: min(94vw, 1100px); max-height: 94vh; padding: 12px;
+    background: var(--night); color: var(--white); border: 1px solid var(--rule-d); border-radius: var(--radius);
+  }
+  dialog.book-zoom::backdrop { background: rgba(7, 20, 37, 0.82); }
+  .book-zoom-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 10px; font: 500 13px/1.2 var(--data); color: var(--mist);
+  }
+  .book-zoom img { width: 100%; height: auto; display: block; background: #fff; border-radius: 2px; }
+
+  @media (max-width: 720px) {
+    .book-spread { grid-template-columns: 1fr; gap: 10px; background: transparent; border: 0; }
+    .book-page-btn { border: 1px solid var(--rule-d); border-radius: 3px; overflow: hidden; }
+  }
 </style>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KKW832H"></script>
 <script>
@@ -72,22 +135,49 @@
 
       <div class="adm-panel" id="demo">
         <div class="adm-panel-bar">
-          <div class="adm-tabs" role="tablist" aria-label="Sample spreads from examples/wright">
-            <button type="button" class="adm-tab" role="tab" aria-selected="true" data-src="records.png" data-alt="Aldus pages showing the telegram and diary scans beside typed transcriptions" data-cap="From examples/wright: a telegram and diary cut from public-domain scans, scaled for readability, and placed beside typed transcriptions.">Records &amp; transcriptions</button>
-            <button type="button" class="adm-tab" role="tab" aria-selected="false" data-src="chapter.png" data-alt="Two facing pages of the second chapter set by Aldus" data-cap="Two facing pages of chapter 2: two-column ragged-right type, column footnotes, marginal asides, and linked names.">Facing chapter spread</button>
+          <div class="adm-tabs" role="tablist" aria-label="Jump to section of Seven Hawthorn Street">
+            <button type="button" class="adm-tab" role="tab" aria-selected="false" data-jump="0">Cover</button>
+            <button type="button" class="adm-tab" role="tab" aria-selected="false" data-jump="2">Front</button>
+            <button type="button" class="adm-tab" role="tab" aria-selected="false" data-jump="3">Ch. 1: The bat</button>
+            <button type="button" class="adm-tab" role="tab" aria-selected="true" data-jump="5">Ch. 2: Home Christmas</button>
+            <button type="button" class="adm-tab" role="tab" aria-selected="false" data-jump="7">Tree &amp; Index</button>
           </div>
-          <span class="adm-muted">aldus build examples/wright</span>
+          <div class="book-controls">
+            <button type="button" class="book-nav-btn" id="book-prev" aria-label="Previous spread">&larr; Prev</button>
+            <span class="book-counter" id="book-counter">pp. 10–11 (6/9)</span>
+            <button type="button" class="book-nav-btn" id="book-next" aria-label="Next spread">Next &rarr;</button>
+            <a class="book-pdf-link" href="sample/Seven-Hawthorn-Street-screen.pdf" target="_blank" rel="noopener">Open PDF (1.5 MB)</a>
+          </div>
         </div>
         <div class="adm-panel-body">
-          <img id="aldus-shot" class="adm-shot" src="records.png" alt="Aldus pages showing the telegram and diary scans beside typed transcriptions">
-          <p id="aldus-cap" class="adm-caption">
-            From <code>examples/wright</code>: a telegram and diary cut from public-domain scans, scaled for readability, and placed beside typed transcriptions.
-          </p>
+          <div id="book-spread" class="book-spread" aria-live="polite">
+            <button type="button" class="book-page-btn" data-zoom="sample/p10.webp" data-label="Page 10 — Katharine Wright &amp; Bishop Milton">
+              <img src="sample/p10.webp" alt="Page 10 of Seven Hawthorn Street: Katharine Wright and Bishop Milton portraits beside chapter 2 prose">
+            </button>
+            <button type="button" class="book-page-btn" data-zoom="sample/p11.webp" data-label="Page 11 — The first flight, 10:35">
+              <img src="sample/p11.webp" alt="Page 11 of Seven Hawthorn Street: the first flight photograph at 10:35 beside chapter 2 prose and footnotes">
+            </button>
+          </div>
+          <div class="book-foot">
+            <p id="book-cap" class="adm-caption">
+              Chapter 2, <em>Home Christmas</em> (pp. 10–11 of 16) — two-column ragged-right type, column footnotes, marginal asides, and portraits placed beside the story.
+            </p>
+            <p class="book-hint">Click any page to zoom &middot; &larr;/&rarr; keys turn spreads</p>
+          </div>
+          <div class="book-strip" id="book-strip" aria-label="All spreads in Seven Hawthorn Street"></div>
         </div>
       </div>
     </section>
   </div>
 </div>
+
+<dialog class="book-zoom" id="book-zoom" aria-label="Full-size page view">
+  <div class="book-zoom-bar">
+    <span id="book-zoom-label"></span>
+    <button type="button" class="book-nav-btn" id="book-zoom-close">Close (Esc)</button>
+  </div>
+  <img id="book-zoom-img" alt="">
+</dialog>
 
 <main class="adm-main">
   <section class="adm-section" id="quickstart">
@@ -220,17 +310,136 @@ document.querySelectorAll('.adm-copy-btn').forEach(btn => {
     });
   });
 });
-const shot = document.getElementById('aldus-shot');
-const cap = document.getElementById('aldus-cap');
-document.querySelectorAll('.adm-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.adm-tab').forEach(t => t.setAttribute('aria-selected', 'false'));
-    tab.setAttribute('aria-selected', 'true');
-    shot.src = tab.dataset.src;
-    shot.alt = tab.dataset.alt;
-    cap.textContent = tab.dataset.cap;
+
+const SPREADS = [
+  { label: 'p. 1', short: 'Cover', tab: 0,
+    pages: [{ src: 'sample/p01.webp', title: 'Page 1 — Title page', alt: 'Title page of Seven Hawthorn Street: The Wrights of Dayton at home' }],
+    cap: 'Title page (p. 1 of 16) — Seven Hawthorn Street: The Wrights of Dayton at home, built straight from examples/wright.' },
+  { label: 'p. 3', short: 'Contents', tab: 2,
+    pages: [{ src: 'sample/p03.webp', title: 'Page 3 — Contents', alt: 'Table of contents with linked chapters, family tree, general sources, and index' }],
+    cap: 'Contents (p. 3) — every chapter, family tree, source section, and index entry is linked in the PDF.' },
+  { label: 'pp. 4–5', short: 'About & Key', tab: 2,
+    pages: [
+      { src: 'sample/p04.webp', title: 'Page 4 — About this book', alt: 'About this book: how to read it and where the public-domain records come from' },
+      { src: 'sample/p05.webp', title: 'Page 5 — Key to the marks', alt: 'Key to the marks: ancestor names, dotted probable links, notes, and asides' }
+    ],
+    cap: 'Front matter (pp. 4–5) — About this book and the key to typographic marks and tree lines.' },
+  { label: 'p. 7', short: 'Ch. 1', tab: 3,
+    pages: [{ src: 'sample/p07.webp', title: 'Page 7 — Chapter 1: The bat', alt: 'Chapter 1 opener: The bat, with a household table and Wright family chronology' }],
+    cap: 'Chapter 1, The bat (p. 7) — chapter opener, two-column prose, and the Wright household table.' },
+  { label: 'pp. 8–9', short: 'Ch. 2 opener', tab: 5,
+    pages: [
+      { src: 'sample/p08.webp', title: 'Page 8 — Chapter 1 sources & map', alt: 'Chapter 1 sources and vector map of Dayton and Kitty Hawk' },
+      { src: 'sample/p09.webp', title: 'Page 9 — Chapter 2: Home Christmas & telegram', alt: 'Chapter 2 opener Home Christmas with the Western Union telegram scan and transcription' }
+    ],
+    cap: 'Chapter 1 sources & Chapter 2 opener (pp. 8–9) — embedded vector map on the left, Western Union telegram scan and transcription on the right.' },
+  { label: 'pp. 10–11', short: 'Ch. 2 spread', tab: 5,
+    pages: [
+      { src: 'sample/p10.webp', title: 'Page 10 — Katharine Wright & Bishop Milton', alt: 'Page 10 of Seven Hawthorn Street: Katharine Wright and Bishop Milton portraits beside chapter 2 prose' },
+      { src: 'sample/p11.webp', title: 'Page 11 — The first flight, 10:35', alt: 'Page 11 of Seven Hawthorn Street: the first flight photograph at 10:35 beside chapter 2 prose and footnotes' }
+    ],
+    cap: 'Chapter 2, Home Christmas (pp. 10–11) — two-column ragged-right type, column footnotes, marginal asides, and portraits placed beside the story.' },
+  { label: 'pp. 12–13', short: 'Diary & sources', tab: 5,
+    pages: [
+      { src: 'sample/p12.webp', title: 'Page 12 — Orville’s diary & transcriptions', alt: 'Page 12: Orville Wright diary scan with passages A and B cut out, enlarged, and transcribed beside the image' },
+      { src: 'sample/p13.webp', title: 'Page 13 — Chapter 2 sources', alt: 'Page 13: end-of-chapter sources and linked citations for Home Christmas' }
+    ],
+    cap: 'Chapter 2 records & sources (pp. 12–13) — Orville’s diary cropped into readable passages A and B beside typed transcriptions, followed by chapter sources.' },
+  { label: 'pp. 14–15', short: 'Tree & sources', tab: 7,
+    pages: [
+      { src: 'sample/p14.webp', title: 'Page 14 — Family tree: The parents of Orville Wright', alt: 'Family tree drawn directly from people.yaml for the parents of Orville Wright' },
+      { src: 'sample/p15.webp', title: 'Page 15 — General sources', alt: 'General sources listing archival repositories and public-domain record credits' }
+    ],
+    cap: 'Back matter (pp. 14–15) — family tree generated from people.yaml on the left, general sources on the right.' },
+  { label: 'p. 16', short: 'Index', tab: 7,
+    pages: [{ src: 'sample/p16.webp', title: 'Page 16 — Index of people', alt: 'Index of people with linked page numbers back to every mention in the book' }],
+    cap: 'Index of people (p. 16 of 16) — automatically linked from [[id|Name]] mentions throughout the chapters.' }
+];
+
+let idx = 5;
+const spreadEl = document.getElementById('book-spread');
+const capEl = document.getElementById('book-cap');
+const counterEl = document.getElementById('book-counter');
+const prevBtn = document.getElementById('book-prev');
+const nextBtn = document.getElementById('book-next');
+const stripEl = document.getElementById('book-strip');
+const zoomDlg = document.getElementById('book-zoom');
+const zoomImg = document.getElementById('book-zoom-img');
+const zoomLabel = document.getElementById('book-zoom-label');
+
+function openZoom(src, alt, label) {
+  zoomImg.src = src;
+  zoomImg.alt = alt;
+  zoomLabel.textContent = label;
+  zoomDlg.showModal();
+}
+
+function render(i) {
+  idx = Math.max(0, Math.min(SPREADS.length - 1, i));
+  const sp = SPREADS[idx];
+  spreadEl.classList.toggle('is-single', sp.pages.length === 1);
+  spreadEl.innerHTML = '';
+  sp.pages.forEach(pg => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'book-page-btn';
+    b.setAttribute('aria-label', 'Zoom ' + pg.title);
+    const img = document.createElement('img');
+    img.src = pg.src;
+    img.alt = pg.alt;
+    b.appendChild(img);
+    b.addEventListener('click', () => openZoom(pg.src, pg.alt, pg.title));
+    spreadEl.appendChild(b);
   });
+  capEl.textContent = sp.cap;
+  counterEl.textContent = `${sp.label} (${idx + 1}/${SPREADS.length})`;
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === SPREADS.length - 1;
+  document.querySelectorAll('.adm-tab').forEach(t => {
+    t.setAttribute('aria-selected', String(Number(t.dataset.jump) === sp.tab));
+  });
+  stripEl.querySelectorAll('.book-thumb').forEach((th, n) => {
+    th.setAttribute('aria-current', n === idx ? 'true' : 'false');
+  });
+}
+
+SPREADS.forEach((sp, n) => {
+  const th = document.createElement('button');
+  th.type = 'button';
+  th.className = 'book-thumb';
+  th.setAttribute('aria-current', n === idx ? 'true' : 'false');
+  const box = document.createElement('span');
+  box.className = 'book-thumb-pages';
+  sp.pages.forEach(pg => {
+    const im = document.createElement('img');
+    im.src = pg.src;
+    im.alt = '';
+    im.loading = 'lazy';
+    box.appendChild(im);
+  });
+  const lbl = document.createElement('span');
+  lbl.textContent = sp.short;
+  th.appendChild(box);
+  th.appendChild(lbl);
+  th.addEventListener('click', () => render(n));
+  stripEl.appendChild(th);
 });
+
+prevBtn.addEventListener('click', () => render(idx - 1));
+nextBtn.addEventListener('click', () => render(idx + 1));
+document.querySelectorAll('.adm-tab').forEach(tab => {
+  tab.addEventListener('click', () => render(Number(tab.dataset.jump)));
+});
+document.getElementById('book-zoom-close').addEventListener('click', () => zoomDlg.close());
+zoomDlg.addEventListener('click', e => { if (e.target === zoomDlg) zoomDlg.close(); });
+document.addEventListener('keydown', e => {
+  if (zoomDlg.open) return;
+  if (e.target.closest('input, textarea, select')) return;
+  if (e.key === 'ArrowLeft') render(idx - 1);
+  if (e.key === 'ArrowRight') render(idx + 1);
+});
+
+render(idx);
 </script>
 </body>
 </html>
